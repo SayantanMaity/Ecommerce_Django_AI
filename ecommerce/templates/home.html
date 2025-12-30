@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My E-commerce Store</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card:hover {
+            transform: scale(1.02);
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">🛒 MyStore</a>
+
+        <div class="ms-auto d-flex align-items-center gap-2">
+            <a href="{% url 'cart' %}" class="btn btn-outline-light btn-sm">
+                Cart
+            </a>
+
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm">
+                    Logout
+                </button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}" class="btn btn-outline-warning btn-sm">
+                Login
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- 🔹 MAIN CONTENT -->
+<div class="container mt-5">
+
+    <!-- Title -->
+    <h1 class="text-center mb-4">🛍️ My E-commerce Store</h1>
+
+    <!-- View Cart Button -->
+    <div class="text-center mb-5">
+        <a href="{% url 'cart' %}" class="btn btn-success btn-lg">
+            View Cart
+        </a>
+    </div>
+
+    <!-- 🔹 PRODUCTS -->
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow">
+
+                {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top" height="250">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text text-muted">{{ product.description }}</p>
+                </div>
+
+                <div class="card-footer text-center">
+                    <strong class="d-block mb-2">₹ {{ product.price }}</strong>
+
+                    <a href="{% url 'add_to_cart' product.id %}"
+                       class="btn btn-primary btn-sm w-100">
+                        Add to Cart
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No products available</p>
+        {% endfor %}
+    </div>
+
+    <!-- 🔹 RECOMMENDED SECTION -->
+    <hr class="my-5">
+
+    <h3 class="text-center mb-4">🤖 Recommended for You</h3>
+
+    <div class="row justify-content-center">
+        {% for product in recommended %}
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+
+                {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top" height="180">
+                {% endif %}
+
+                <div class="card-body text-center">
+                    <h6>{{ product.name }}</h6>
+                    <p class="text-muted">₹ {{ product.price }}</p>
+
+                    <a href="{% url 'add_to_cart' product.id %}"
+                       class="btn btn-outline-primary btn-sm">
+                        Add
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">
+            No recommendations available
+        </p>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- 🔹 FOOTER -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    © 2025 MyStore | Built with Django 💙
+</footer>
+
+</body>
+</html>
